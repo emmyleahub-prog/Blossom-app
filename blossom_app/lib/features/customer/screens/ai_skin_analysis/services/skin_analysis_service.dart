@@ -6,7 +6,7 @@ import 'package:image_picker/image_picker.dart';
 
 /// Service to handle AI Skin Analysis.
 class SkinAnalysisService {
-  // CR-04: read the Gemini API key from build settings (--dart-define), never from source code
+  // SIMULATED CR-04: read the Gemini API key from build settings (--dart-define), never from source code
   static const String _apiKey = String.fromEnvironment('GEMINI_API_KEY');
 
   /// Analyzes the skin from the provided image file.
