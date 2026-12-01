@@ -6,9 +6,8 @@ import 'package:image_picker/image_picker.dart';
 
 /// Service to handle AI Skin Analysis.
 class SkinAnalysisService {
-  // TODO: Replace with your actual Gemini API Key from https://aistudio.google.com/app/apikey
-  // The current key might be invalid or quota exceeded.
-  static const String _apiKey = '';
+  // CR-04: read the Gemini API key from build settings (--dart-define), never from source code
+  static const String _apiKey = String.fromEnvironment('GEMINI_API_KEY');
 
   /// Analyzes the skin from the provided image file.
   Future<Map<String, dynamic>> analyzeSkin(XFile imageFile) async {
