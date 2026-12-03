@@ -7,6 +7,23 @@ import 'package:blossom_app/features/customer/screens/booking/booking_unavailabl
 import 'package:blossom_app/features/customer/services/catalog_service.dart';
 import 'package:blossom_app/common/widgets/multi_select_dropdown.dart';
 
+// SIMULATED CR-03: show AM/PM on booking time slots (display only).
+// The stored slot values ("9:00", "1:00", ...) are NOT changed.
+// Only the label shown to the customer gets an AM or PM suffix.
+// Same rule as _buildTimeGrid: hours 7 to 11 are AM, and 12 and 1 to 6 are PM.
+String formatSlotLabel(String slot) {
+  final parts = slot.split(':');
+  if (parts.length != 2) return slot;
+
+  final hour = int.tryParse(parts[0]);
+  final minute = int.tryParse(parts[1]);
+  if (hour == null || minute == null) return slot;
+  if (hour < 1 || hour > 12) return slot;
+
+  final isPm = hour < 7 || hour == 12;
+  return '$slot ${isPm ? 'PM' : 'AM'}';
+}
+
 class BookingScreen extends StatefulWidget {
   final String? initialService;
   final bool isTab;
@@ -166,7 +183,8 @@ class _BookingScreenState extends State<BookingScreen> {
               ),
             ),
             child: Text(
-              slot,
+              // SIMULATED CR-03: show "9:00 AM" / "1:00 PM", `slot` itself stays raw
+              formatSlotLabel(slot),
               style: TextStyle(
                 color: isSelected
                     ? Colors.white
@@ -648,7 +666,8 @@ class _BookingScreenState extends State<BookingScreen> {
                               MaterialPageRoute(
                                 builder: (context) => BookingSuccessScreen(
                                   date: displayDate,
-                                  time: _selectedTimeSlot!,
+                                  // SIMULATED CR-03: same AM/PM label on the success screen
+                                  time: formatSlotLabel(_selectedTimeSlot!),
                                 ),
                               ),
                             );
