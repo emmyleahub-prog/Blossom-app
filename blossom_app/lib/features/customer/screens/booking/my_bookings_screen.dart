@@ -110,6 +110,27 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
                                   'cancellationReason': 'Cancelled by customer',
                                 });
 
+                            // SIMULATED CR-01: release availability/{date}/{time} when a customer cancels
+                            final cancelledSnap = await FirebaseDatabase.instance
+                                .ref('bookings/$bookingId')
+                                .get();
+                            if (cancelledSnap.exists) {
+                              final cancelled = Map<String, dynamic>.from(
+                                cancelledSnap.value as Map,
+                              );
+                              if (cancelled['date'] != null &&
+                                  cancelled['time'] != null) {
+                                final safeTime = cancelled['time']
+                                    .toString()
+                                    .replaceAll('.', ':');
+                                await FirebaseDatabase.instance
+                                    .ref(
+                                      'availability/${cancelled['date']}/$safeTime',
+                                    )
+                                    .remove();
+                              }
+                            }
+
                             // Send Notification to Staff
                             try {
                               final bookingSnapshot = await FirebaseDatabase
@@ -125,6 +146,8 @@ class _MyBookingsScreenState extends State<MyBookingsScreen>
                                 final time = booking['time'] ?? 'Unknown Time';
                                 final customerName =
                                     booking['userName'] ?? 'Customer';
+
+                              
 
                                 // Push to a shared staff notifications node
                                 await FirebaseDatabase.instance
