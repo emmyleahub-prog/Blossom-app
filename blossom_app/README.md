@@ -81,6 +81,14 @@ For the best experience, run the Admin portal in Chrome:
 flutter run -d chrome --web-port=5000
 ```
 
+### 3. Enabling real AI Skin Analysis (optional)
+<!-- SIMULATED CR-04 -->
+The Gemini API key is never stored in source code. Pass it at run time:
+```bash
+flutter run --dart-define=GEMINI_API_KEY=<your-key>
+```
+Without this flag, AI Skin Analysis runs in simulation mode.
+
 ---
 
 ## ⚙️ Backend Setup (Firebase)
